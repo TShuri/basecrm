@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 import models, schemas, database
 from auth import get_current_user
@@ -37,15 +37,18 @@ def get_client(
         models.Client.id == client_id,
         models.Client.owner_id == current_user.id
     ).first()
+
     if not client:
-        raise HTTPException(status_code=404, detail="Client not found")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Client not found"
+        )
     return client
 
 
 @router.patch("/{client_id}", response_model=schemas.ClientOut)
 def update_client(
     client_id: int,
-    update: schemas.ClientCreate,
+    update: schemas.ClientUpdate,
     db: Session = Depends(database.get_db),
     current_user: models.User = Depends(get_current_user)
 ):
@@ -53,11 +56,16 @@ def update_client(
         models.Client.id == client_id,
         models.Client.owner_id == current_user.id
     ).first()
-    if not client:
-        raise HTTPException(status_code=404, detail="Not found")
 
-    for key, value in update.dict().items():
+    if not client:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Client not found"
+        )
+
+    update_data = update.model_dump(exclude_unset=True)
+    for key, value in update_data.items():
         setattr(client, key, value)
+        
     db.commit()
     db.refresh(client)
     return client
@@ -73,8 +81,11 @@ def delete_client(
         models.Client.id == client_id,
         models.Client.owner_id == current_user.id
     ).first()
+
     if not client:
-        raise HTTPException(status_code=404, detail="Not found")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Client not found"
+        )
 
     db.delete(client)
     db.commit()

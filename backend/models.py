@@ -1,6 +1,7 @@
-from sqlalchemy import Column, Integer, String, ForeignKey, DateTime
+from sqlalchemy import Column, Integer, String, ForeignKey, DateTime, Enum
 from sqlalchemy.orm import relationship
 from datetime import datetime, timezone
+import enum
 from database import Base
 
 
@@ -14,6 +15,12 @@ class User(Base):
     clients = relationship("Client", back_populates="owner")
 
 
+class ClientStatus(str, enum.Enum):
+    new = "new"
+    in_work = "in_work"
+    done = "done"
+
+
 class Client(Base):
     __tablename__ = "clients"
 
@@ -21,7 +28,7 @@ class Client(Base):
     name = Column(String, nullable=False)
     email = Column(String, nullable=False)
     phone = Column(String, nullable=False)
-    status = Column(String, default="new")
+    status = Column(Enum(ClientStatus), default=ClientStatus.new)
 
     created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
 
