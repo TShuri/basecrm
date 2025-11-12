@@ -26,17 +26,23 @@ services:
       - db
     volumes:
       - ./backend:/app
-      
-  frontend:
-    build: ./frontend
-    container_name: crm_frontend
-    depends_on:
-      - backend
-    ports:
-      - "5173:5173"
-    environment:
-      - VITE_API_URL=http://localhost:8000
-    restart: always
+
+#   frontend:
+#     build: ./frontend
+#     container_name: crm_frontend
+#     depends_on:
+#       - backend
+#     ports:
+#       - "5173:5173"
+#     environment:
+#       - VITE_API_URL=http://localhost:8000
+#     volumes:
+#       - ./frontend:/app
+#       - /app/node_modules
+#     networks:
+#       - network
+# networks:
+#   network:
 
 volumes:
   pgdata:
