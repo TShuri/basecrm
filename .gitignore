@@ -1,0 +1,45 @@
+# --- Общие ---
+__pycache__/
+*.py[cod]
+*.log
+*.sqlite3
+*.db
+.env
+.DS_Store
+
+# --- Poetry / Python ---
+.venv/
+poetry.lock
+*.egg-info/
+*.egg
+dist/
+build/
+.cache/
+.coverage
+htmlcov/
+
+# --- FastAPI ---
+/backend/crm.db
+/backend/.pytest_cache/
+
+# --- Node / React ---
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.env
+/frontend/.env.local
+/frontend/.eslintcache
+/frontend/.vite/
+
+# --- IDE / редакторы ---
+.vscode/
+.idea/
+*.iml
+
+# --- OS ---
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# --- Docker ---
+*.pid
+docker-compose.override.yml
